@@ -159,8 +159,10 @@ header nav .site-switch:focus-visible {
 /* 日本語本文に混在するTum文字。見出しと独立した例文には適用しない。 */
 .markdown-body .language-text:not(:is(h1,h2,h3,h4,h5,h6,.example) *) {
   position: relative;
-  top: 0.0625em;
+  top: 0.15625em;
 }
 .markdown-body .language-text:not(:is(h1,h2,h3,h4,h5,h6,.example) *) > .language-script {
-  font-size: 1.1em;
+  font-size: 1.3em;
 }
+
+.toc-page-link{font-weight:700;text-decoration:underline;text-underline-offset:3px}.toc-page-link:hover{color:var(--green)}.toc-page-link[aria-current=page]{color:var(--green)}
