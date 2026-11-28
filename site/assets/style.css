@@ -164,3 +164,5 @@ header nav .site-switch:focus-visible {
 .markdown-body .language-text:not(:is(h1,h2,h3,h4,h5,h6,.example) *) > .language-script {
   font-size: 1.3em;
 }
+
+.toc-page-link{font-weight:700;text-decoration:underline;text-underline-offset:3px}.toc-page-link:hover{color:var(--green)}.toc-page-link[aria-current=page]{color:var(--green)}

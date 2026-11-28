@@ -2,8 +2,9 @@ const $=id=>document.getElementById(id);
 const node=(tag,text,cls)=>{const n=document.createElement(tag);if(text!==undefined)n.textContent=text;if(cls)n.className=cls;return n};
 const norm=s=>String(s??'').normalize('NFKC').toLocaleLowerCase('ja');
 let chapters=[],items=[],lookup=new Map(),requestCounter=0;
+const isTOC=()=>new URL(location.href).searchParams.get('view')==='toc';
 const selected=()=>new URL(location.href).searchParams.get('id');
-const href=id=>{const u=new URL(location.href);u.searchParams.set('id',id);u.hash='';return u.pathname+u.search};
+const href=id=>{const u=new URL(location.href);u.searchParams.set('id',id);u.searchParams.delete('view');u.hash='';return u.pathname+u.search};
 function itemLink(item){const a=node('a');a.href=href(item.id);a.dataset.id=item.id;return a}
 async function read(path){const r=await fetch(new URL(path,document.baseURI),{cache:'no-cache'});if(!r.ok)throw Error(path+': HTTP '+r.status);return r.text()}
 async function readJSON(path){return JSON.parse(await read(path))}
@@ -69,8 +70,50 @@ function markdownHTML(text,file){
  }
  return template.content;
 }
+function tocHref(){
+ const url=new URL(location.href);
+ url.searchParams.delete('id');
+ url.searchParams.set('view','toc');
+ url.hash='';
+ return url.pathname+url.search;
+}
+function showTOC(historyMode=false){
+ if(historyMode)history.pushState(null,'',tocHref());
+ ++requestCounter;
+ $('query').value='';
+ $('clear').hidden=true;
+ $('results').hidden=true;
+ $('article').hidden=false;
+ $('status').hidden=true;
+ $('prev').hidden=true;
+ $('next').hidden=true;
+ document.querySelectorAll('#toc a').forEach(link=>link.removeAttribute('aria-current'));
+ $('toc-page').setAttribute('aria-current','page');
+ const content=node('div',undefined,'markdown-body');
+ content.append(node('h1','目次'));
+ for(const chapter of chapters){
+  const section=node('section');
+  section.append(node('h2',chapter.title));
+  const list=node('ul');
+  for(const article of chapter.articles){
+   const entry=node('li');
+   const link=itemLink(article);
+   link.textContent=article.title;
+   entry.append(link);
+   list.append(entry);
+  }
+  section.append(list);
+  content.append(section);
+ }
+ if(!items.length)content.append(node('p','文法記事が登録されていません。','muted'));
+ $('article').replaceChildren(content);
+}
 async function show(id,historyMode=false){
+ if(!historyMode&&isTOC()){showTOC();return}
+
  const item=lookup.get(id)||items[0];if(!item)return;
+ $('toc-page').removeAttribute('aria-current');
+ $('status').hidden=true;
  const request=++requestCounter;
  if(historyMode)history.pushState(null,'',href(item.id));
  $('query').value='';$('clear').hidden=true;$('results').hidden=true;$('article').hidden=false;
@@ -119,7 +162,7 @@ function renderTOC(){
 }
 $('query').addEventListener('input',search);$('clear').onclick=()=>show(selected()||items[0]?.id);
 $('about').onclick=()=>$('about-dialog').showModal();$('close').onclick=()=>$('about-dialog').close();
-document.addEventListener('click',e=>{const a=e.target.closest('a[data-id]');if(!a||e.defaultPrevented||e.button!==0||e.ctrlKey||e.metaKey||e.shiftKey||e.altKey)return;e.preventDefault();show(a.dataset.id,true)});
+document.addEventListener('click',e=>{const a=e.target.closest('a[data-id],a[data-view]');if(!a||e.defaultPrevented||e.button!==0||e.ctrlKey||e.metaKey||e.shiftKey||e.altKey)return;e.preventDefault();if(a.dataset.view==='toc')showTOC(true);else show(a.dataset.id,true)});
 window.addEventListener('popstate',()=>show(selected()));
 window.addEventListener('keydown',e=>{if(e.key==='/'&&!['INPUT','TEXTAREA','SELECT'].includes(document.activeElement.tagName)&&!$('about-dialog').open){e.preventDefault();$('query').focus()}});
 try{
@@ -132,6 +175,7 @@ try{
  lookup=new Map(items.map(x=>[x.id,x]));
  $('brand').textContent=cfg.title||'文法書';document.title=cfg.title||'文法書';$('about-text').textContent=cfg.about||'説明は未登録です。';
  $('count').textContent=items.length+' 記事';renderTOC();
- if(items.length)await show(selected());else{$('status').hidden=false;$('status').textContent='文法記事が登録されていません。'}
- if(selected()&&!lookup.has(selected())){$('status').hidden=false;$('status').textContent='指定された項目がありません。先頭の記事を表示しています。'}
+ $('toc-page').href=tocHref();
+ if(isTOC())showTOC();else if(items.length)await show(selected());else{$('status').hidden=false;$('status').textContent='文法記事が登録されていません。'}
+ if(!isTOC()&&selected()&&!lookup.has(selected())){$('status').hidden=false;$('status').textContent='指定された項目がありません。先頭の記事を表示しています。'}
 }catch(e){console.error(e);$('status').hidden=false;$('status').textContent='文法データを読み込めませんでした。Webサーバー上で開いているか確認してください。'}
