@@ -7,16 +7,16 @@
     {
     "id": "basis-001",
     "text": "tas tum rare ad ce.",
-    "translation": "私はTumを話します。"
+    "translation": "私はTumを話す。"
   },
   {
     "id": "basis-002",
     "text": "ad ce vi ad erisa.",
-    "translation": "私はエリサです。"
+    "translation": "私はエリサである。"
   },
     {
     "id": "basis-002-ex",
     "text": "ce vi erisa.",
-    "translation": "私はエリサです。"
+    "translation": "私はエリサである。"
   }
 ]
