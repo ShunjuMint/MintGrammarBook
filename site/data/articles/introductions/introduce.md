@@ -1,6 +1,6 @@
 ---
 id: "introduce"
-title: "まず、初めに"
+title: "挨拶"
 date: 2026-11-10
 ---
 
