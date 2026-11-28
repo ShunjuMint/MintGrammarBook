@@ -24,23 +24,12 @@ function parseFrontmatter(source,filename){
   if(!line.trim()||line.trim().startsWith('#'))continue;
   const key=line.match(/^([a-z][a-z0-9_]*):\s*(.*)$/i);
   if(key){current=key[1];if(Object.hasOwn(meta,current))fail(filename+': duplicate field '+current);meta[current]=yamlValue(key[2]);continue;}
-  const element=line.match(/^\s+-\s+(.+)$/);
-  if(element&&current&&['tags','related'].includes(current)){
-   if(meta[current]==='')meta[current]=[];
-   if(!Array.isArray(meta[current]))fail(filename+': invalid list for '+current);
-   meta[current].push(String(yamlValue(element[1])));
-  }else fail(filename+': unsupported YAML line: '+line);
+  fail(filename+': unsupported YAML line: '+line);
  }
  if(!isId(meta.id))fail(filename+': invalid or missing id');
  if(typeof meta.title!=='string'||!meta.title.trim())fail(filename+': title is required');
  if(meta.date&&(!/^\d{4}-\d{2}-\d{2}$/.test(meta.date)||Number.isNaN(Date.parse(meta.date))))fail(filename+': invalid date');
- for(const key of ['tags','related']){
-  let v=meta[key]??[];
-  if(typeof v==='string')v=v.split(/[,，]/).map(t=>t.trim()).filter(Boolean);
-  if(!Array.isArray(v)||v.some(t=>typeof t!=='string'||!t.trim()))fail(filename+': '+key+' must be a string or string array');
-  meta[key]=v;
- }
- return {...meta,summary:meta.summary||'',date:meta.date||'',body:source.slice(match[0].length)};
+ return {id:meta.id,title:meta.title,date:meta.date||'',body:source.slice(match[0].length)};
 }
 async function scan(dir){
  const entries=await readdir(dir,{withFileTypes:true});

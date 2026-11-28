@@ -1,10 +1,7 @@
 ---
 id: "structure"
 title: "文の構造"
-summary: "Tumの文の構造について学ぶ記事です"
 date: 2026-11-12
-tags: "基礎"
-related: ""
 ---
 
 # 文の構造

@@ -25,6 +25,21 @@ if(window.marked){
    pair.append(script,node('rt',token.text,'romanization'));
    return pair.outerHTML;
   }
+ },{
+  name:'articleReference',
+  level:'inline',
+  start(source){return source.indexOf('{{article:')},
+  tokenizer(source){
+   const match=/^\{\{article:([\p{L}\p{N}_-]+)\}\}/u.exec(source);
+   if(match)return {type:'articleReference',raw:match[0],id:match[1]};
+  },
+  renderer(token){
+   const article=lookup.get(token.id);
+   if(!article)return node('span','記事が見つかりません（'+token.id+'）','muted').outerHTML;
+   const link=itemLink(article);
+   link.textContent=article.title;
+   return link.outerHTML;
+  }
  }]});
 }
 document.fonts.load('1em Tum').then(fonts=>{
@@ -42,6 +57,11 @@ function markdownHTML(text,file){
   const src=img.getAttribute('src');if(src&&!/^(?:[a-z][a-z0-9+.-]*:|\/|#)/i.test(src))img.setAttribute('src',new URL(src,base).href);
  }
  for(const a of template.content.querySelectorAll('a[href]')){
+   const reference=lookup.get(a.dataset.id);
+   if(reference){
+    a.href=href(reference.id);
+    continue;
+   }
    const address=a.getAttribute('href')||'';
    if(address.startsWith('#'))continue;
    if(!/^(?:[a-z][a-z0-9+.-]*:|\/)/i.test(address))a.setAttribute('href',new URL(address,base).href);
@@ -65,17 +85,15 @@ async function show(id,historyMode=false){
   const content=node('div',undefined,'markdown-body');content.append(markdownHTML(item.body,item.file));
   a.replaceChildren(node('p',item.chapter,'eyebrow'),content);
   if(item.date)a.append(node('p','更新日: '+item.date,'muted'));
-  if(item.tags?.length){const box=node('div',undefined,'tags');for(const tag of item.tags)box.append(node('span',tag,'tag'));a.append(box)}
-  const related=(item.related||[]).map(id=>lookup.get(id)).filter(Boolean);
-  if(related.length){const section=node('section',undefined,'section');section.append(node('h2','関連項目'));const box=node('div',undefined,'related');for(const ref of related){const link=itemLink(ref);link.textContent=ref.title;box.append(link)}section.append(box);a.append(section)}
+
  }catch(e){if(request===requestCounter){console.error(e);a.replaceChildren(node('p','記事を表示できませんでした。','message'))}}
 }
 function search(){
  const q=norm($('query').value).trim();if(!q){show(selected()||items[0]?.id);return}
  ++requestCounter;$('clear').hidden=false;$('results').hidden=false;$('article').hidden=true;$('prev').hidden=true;$('next').hidden=true;
- const filtered=items.filter(x=>norm([x.title,x.chapter,x.summary,...(x.tags||[]),x.body||''].join(' ')).includes(q));
+ const filtered=items.filter(x=>norm([x.title,x.chapter,x.body||''].join(' ')).includes(q));
  $('result-count').textContent=filtered.length+' 件';$('matches').replaceChildren();
- for(const x of filtered){const a=itemLink(x);a.className='result';a.append(node('p',x.chapter),node('h3',x.title),node('p',x.summary));$('matches').append(a)}
+ for(const x of filtered){const a=itemLink(x);a.className='result';a.append(node('p',x.chapter),node('h3',x.title));$('matches').append(a)}
  if(!filtered.length)$('matches').append(node('p','一致する文法項目はありません。','message'));
 }
 function renderTOC(){

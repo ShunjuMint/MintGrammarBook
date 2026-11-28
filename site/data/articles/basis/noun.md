@@ -1,10 +1,7 @@
 ---
 id: "noun"
 title: "名詞"
-summary: "Tumの名詞について学ぶ記事です"
 date: 2026-11-13
-tags: "基礎"
-related: ""
 ---
 
 # 名詞

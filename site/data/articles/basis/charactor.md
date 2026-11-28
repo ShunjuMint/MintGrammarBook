@@ -1,10 +1,7 @@
 ---
 id: "charactor"
 title: "文字と発音"
-summary: "Tumの文字と発音を学ぶ記事です"
 date: 2026-11-10
-tags: "基礎"
-related: ""
 ---
 
 # 文中での文字の扱い

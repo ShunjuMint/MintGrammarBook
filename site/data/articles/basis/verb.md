@@ -1,10 +1,7 @@
 ---
 id: "verb"
 title: "動詞"
-summary: "Tumの動詞について学ぶ記事です"
 date: 2026-11-12
-tags: "基礎"
-related: ""
 ---
 
 # 動詞
