@@ -36,7 +36,7 @@
 /* Keep the same font and OpenType ligatures as MintDic. */
 @font-face {
   font-family: "Tum";
-  src: url("./fonts/Tum.otf?v=bf05ec69d248") format("opentype");
+  src: url("./fonts/Tum.otf?v=302b626ec178") format("opentype");
   font-style: normal;
   font-weight: 400;
   font-display: block;
