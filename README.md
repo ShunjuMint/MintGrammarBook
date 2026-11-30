@@ -1,2 +1,2 @@
-# MintGrammerBook
+# MintGrammarBook
 創作の為に春秋みんとが作る人工言語の為の文法書サイトで、ほとんどvibe codingです
