@@ -1,5 +1,5 @@
 {
   "introduction": ["introduce"],
   "phonology" :["phenome","charactor","symbol","number"],
-  "basis": ["word-class","verb","noun"]
+  "morphology" :["word-structure"]
 }
