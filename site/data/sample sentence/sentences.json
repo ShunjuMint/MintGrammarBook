@@ -5,18 +5,18 @@
     "translation": "テスト用の例文"
   },
     {
-    "id": "basis-001",
-    "text": "tas tum rare ad ce.",
+    "id": "001",
+    "text": "tas tum tume da ce.",
     "translation": "私はTumを話す。"
   },
   {
-    "id": "basis-002",
-    "text": "ad ce vi ad erisa.",
-    "translation": "私はエリサである。"
+    "id": "002",
+    "text": "tas erisa vi da ce",
+    "translation": "私はエリサです。"
   },
     {
-    "id": "basis-002-ex",
-    "text": "ce vi erisa.",
-    "translation": "私はエリサである。"
+    "id": "002-ex",
+    "text": "tas erisa vi ce.",
+    "translation": "私はエリサです。"
   }
 ]

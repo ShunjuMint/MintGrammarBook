@@ -1,5 +1,6 @@
 {
   "introduction": ["introduce"],
   "phonology" :["phenome","charactor","symbol","number"],
-  "morphology" :["word-structure","noun","verb","adj"]
+  "morphology" :["word-structure","noun","verb","adj"],
+  "syntax" :["phrase-clause","word-order"]
 }
