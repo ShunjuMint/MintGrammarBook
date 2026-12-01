@@ -6,17 +6,22 @@
   },
     {
     "id": "001",
-    "text": "tas tum tume da ce.",
+    "text": "tas tum tume da vaa.",
     "translation": "私はTumを話す。"
   },
   {
     "id": "002",
-    "text": "tas erisa vi da ce",
+    "text": "tas erisa vi da vaa",
     "translation": "私はエリサです。"
   },
     {
     "id": "002-ex",
-    "text": "tas erisa vi ce.",
+    "text": "tas erisa vi ver.",
     "translation": "私はエリサです。"
+  },
+    {
+    "id": "003",
+    "text": "tas jaat naape vaa ca sa .",
+    "translation": "私は果実を彼（彼女）に与えた。"
   }
 ]
