@@ -11,12 +11,17 @@
   },
   {
     "id": "002",
-    "text": "tas erisa vi vaa",
+    "text": "tas erisa vi vaa.",
     "translation": "私はエリサです。"
   },
     {
     "id": "003",
-    "text": "tas jaat naape vaa ca sa .",
+    "text": "tas jaat naape vaa ca sa.",
     "translation": "私は果実を彼（彼女）に与えた。"
+  },
+  {
+    "id": "004",
+    "text": "vaa noinit for shai.",
+    "translation": "私は湖で泳いだ。"
   }
 ]
