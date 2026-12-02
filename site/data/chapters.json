@@ -2,5 +2,5 @@
   "introduction": ["introduce"],
   "phonology" :["phenome","charactor","symbol","number"],
   "morphology" :["word-structure","noun","verb","adj"],
-  "syntax" :["phrase-clause","word-order"]
+  "syntax" :["phrase-clause","word-order","interrogative"]
 }
