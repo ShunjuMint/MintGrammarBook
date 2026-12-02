@@ -6,22 +6,32 @@
   },
     {
     "id": "001",
-    "text": "tas tum soife vaa.",
+    "text": "tum soife vaa.",
     "translation": "私はTumを話す。"
   },
   {
     "id": "002",
-    "text": "tas erisa vi vaa.",
+    "text": "erisa vi vaa.",
     "translation": "私はエリサです。"
   },
     {
     "id": "003",
-    "text": "tas jaat naape vaa ca sa.",
+    "text": "jaat naape vaa ca sa.",
     "translation": "私は果実を彼（彼女）に与えた。"
   },
   {
     "id": "004",
     "text": "vaa noinit for shai.",
     "translation": "私は湖で泳いだ。"
+  },
+  {
+    "id": "005",
+    "text": "pris-tras",
+    "translation": "32"
+  },
+  {
+    "id": "006",
+    "text": "taum ut tvas-tras",
+    "translation": "536"
   }
 ]
