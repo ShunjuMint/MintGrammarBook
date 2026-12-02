@@ -53,5 +53,15 @@
     "id": "008-ex2",
     "text": "tap vi tui, cvaur vi tap.",
     "translation": "いいえ、これは塩です。"
-  } 
+  },
+    {
+    "id": "009",
+    "text": "?noinit meu for vur shai nee hufer?",
+    "translation": "あなたは昨日湖で泳ぎましたか？"
+  },
+     {
+    "id": "009-ex",
+    "text": "vaa noinit na.",
+    "translation": "はい、そうです。"
+  }  
 ]
