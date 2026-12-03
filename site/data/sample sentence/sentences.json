@@ -63,5 +63,10 @@
     "id": "009-ex",
     "text": "vaa noinit na.",
     "translation": "はい、そうです。"
-  }  
+  },
+      {
+    "id": "010",
+    "text": "vaa sci cir hen.",
+    "translation": "私は家に帰る。"
+  }   
 ]
