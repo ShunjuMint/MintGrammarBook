@@ -39,34 +39,54 @@
     "text": "mtuup use tui vaa.",
     "translation": "私は肉が好きでない。"
   },
-   {
+  {
     "id": "008",
     "text": "?vi stuus tap?",
     "translation": "これは砂糖ですか？"
   },
-     {
+  {
     "id": "008-ex",
     "text": "tap vi na.",
     "translation": "はい、そうです。"
   },
-       {
+  {
     "id": "008-ex2",
     "text": "tap vi tui, cvaur vi tap.",
     "translation": "いいえ、これは塩です。"
   },
-    {
+  {
     "id": "009",
     "text": "?noinit meu for vur shai nee hufer?",
     "translation": "あなたは昨日湖で泳ぎましたか？"
   },
-     {
+  {
     "id": "009-ex",
     "text": "vaa noinit na.",
     "translation": "はい、そうです。"
   },
-      {
+  {
     "id": "010",
     "text": "vaa sci cir hen.",
     "translation": "私は家に帰る。"
-  }   
+  },
+  {
+    "id": "011",
+    "text": "?paat vi tap?",
+    "translation": "これは何ですか？"
+  },
+  {
+    "id": "012",
+    "text": "?meu sci cir paat?",
+    "translation": "あなたはどこに行きますか？"
+  },
+  {
+    "id": "011-ex",
+    "text": "smar vi tap.",
+    "translation": "これは卵です。"
+  },
+  {
+    "id": "012-ex",
+    "text": "vaa sci cir heuta.",
+    "translation": "村に行きます。"
+  }
 ]
