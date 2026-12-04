@@ -156,6 +156,11 @@ header nav .site-switch:focus-visible {
 }
 .markdown-body :is(h1,h2,h3):has(ruby) { padding-block-start: 1.1em; }
 
+.markdown-body :is(h1,h2,h3,h4,h5,h6) .language-text {
+  position: relative;
+  top: 0.12em;
+}
+
 /* 日本語本文に混在するTum文字。見出しと独立した例文には適用しない。 */
 .markdown-body .language-text:not(:is(h1,h2,h3,h4,h5,h6,.example) *) {
   position: relative;
