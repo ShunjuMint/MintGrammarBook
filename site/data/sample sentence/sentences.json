@@ -9,6 +9,11 @@
     "text": "tum soife vaa.",
     "translation": "私はTumを話す。"
   },
+    {
+    "id": "001-ex",
+    "text": "tum ra soife vaa.",
+    "translation": "私はTumを話す。"
+  },
   {
     "id": "002",
     "text": "erisa vi vaa.",
@@ -22,6 +27,11 @@
   {
     "id": "004",
     "text": "vaa noinit for shai.",
+    "translation": "私は湖で泳いだ。"
+  },
+  {
+    "id": "004-ex",
+    "text": "vaa de noinit for shai.",
     "translation": "私は湖で泳いだ。"
   },
   {
@@ -56,7 +66,7 @@
   },
   {
     "id": "009",
-    "text": "?noinit meu for vur shai nee hufer?",
+    "text": "?de noinit meu for vur shai nee hufer?",
     "translation": "あなたは昨日湖で泳ぎましたか？"
   },
   {
@@ -88,5 +98,25 @@
     "id": "012-ex",
     "text": "vaa sci cir heuta.",
     "translation": "村に行きます。"
+  },
+   {
+    "id": "013",
+    "text": "vaa noini for shai.",
+    "translation": "私は湖で泳ぐ。"
+  },
+    {
+    "id": "014",
+    "text": "vaa noinic for shai.",
+    "translation": "私は湖で泳ぐつもりだ。"
+  },
+  {
+    "id": "015",
+    "text": "puif noinir haife vaa for shai.",
+    "translation": "湖の中に泳ぐ魚が見える。"
+  },
+  {
+    "id": "016",
+    "text": "spetiif use vaa.",
+    "translation": "走ることが好きです。"
   }
 ]
