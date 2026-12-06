@@ -46,7 +46,7 @@
   },
   {
     "id": "007",
-    "text": "mtuup use tui vaa.",
+    "text": "mtuup use ton vaa.",
     "translation": "私は肉が好きでない。"
   },
   {
@@ -56,22 +56,22 @@
   },
   {
     "id": "008-ex",
-    "text": "tap vi na.",
+    "text": "tap vi nar.",
     "translation": "はい、そうです。"
   },
   {
     "id": "008-ex2",
-    "text": "tap vi tui, cvaur vi tap.",
+    "text": "tap vi ton, cvaur vi tap.",
     "translation": "いいえ、これは塩です。"
   },
   {
     "id": "009",
-    "text": "?de noinit meu for vur shai nee hufer?",
+    "text": "?de noinit meu for shai nee hufer?",
     "translation": "あなたは昨日湖で泳ぎましたか？"
   },
   {
     "id": "009-ex",
-    "text": "vaa noinit na.",
+    "text": "vaa noinit nar.",
     "translation": "はい、そうです。"
   },
   {
@@ -123,5 +123,10 @@
     "id": "017",
     "text": "tan-mtup vi humam tap-mtup. ",
     "translation": "この山はあの山より高い。"
+  },
+  {
+    "id": "018",
+    "text": "mai meu de noinit for shai nee hufer jufe vaa.",
+    "translation": "私はあなたが昨日湖で泳いでいたのを知っている。"
   }
 ]
