@@ -48,8 +48,5 @@ date: 2026-12-02
 {{example:012}}
 
 {{example:012-ex}}
-<<<<<<< HEAD
-=======
 
-## 疑問詞 {{text:}}
->>>>>>> e04bcec43fc3720f45e8a942897bd03e45e5431f
+## 疑問詞 {{text:mius}}
