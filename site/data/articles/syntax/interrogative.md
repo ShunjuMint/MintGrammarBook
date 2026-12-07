@@ -48,3 +48,5 @@ date: 2026-12-02
 {{example:012}}
 
 {{example:012-ex}}
+
+## 疑問詞 {{text:}}
