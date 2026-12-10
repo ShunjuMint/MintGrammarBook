@@ -145,6 +145,17 @@ export async function build(destination=path.join(root,'dist')){
   filter:src=>!src.startsWith(articleRoot+path.sep)||!src.endsWith('.md')||publishedFiles.has(src)
  });
  await writeFile(path.join(destination,'data','article-index.json'),JSON.stringify(chapters,null,2)+'\n');
+ const base='https://shunjumint.github.io/MintGrammarBook/';
+ const esc=value=>String(value).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
+ const groups=chapters.map(c=>({title:c.title,rows:c.articles.map(a=>({url:'?id='+encodeURIComponent(a.id),text:a.title,note:''}))}));
+ const urls=['','contents.html',...groups.flatMap(g=>g.rows.map(r=>r.url))];
+ const heading='文法記事索引';
+ const title=heading+'｜人工言語Tumの文法書';
+ const listing=groups.map(g=>'<section><h2>'+esc(g.title)+'</h2><ul>'+g.rows.map(r=>'<li><a href="./'+esc(r.url)+'">'+esc(r.text)+'</a>'+(r.note?'：'+esc(r.note):'')+'</li>').join('')+'</ul></section>').join('');
+ const catalog='<!doctype html><html lang="ja"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>'+title+'</title><style>body{font:1rem/1.7 system-ui,sans-serif;color:#243119;max-width:64rem;margin:2rem auto;padding:0 1rem}a{color:#365d3a}li{margin:.25rem 0}</style><main><a href="./">Tum文法書に戻る</a><h1>'+heading+'</h1>'+listing+'</main></html>';
+ const target=name=>path.join(destination,name);
+ await writeFile(target('contents.html'),catalog);
+ await writeFile(target('sitemap.xml'),'<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'+urls.map(u=>'<url><loc>'+esc(new URL(u,base).href)+'</loc></url>').join('')+'</urlset>');
  return {chapters:chapters.length,articles:ids.size};
 }
 if(process.argv[1]&&path.resolve(process.argv[1])===fileURLToPath(import.meta.url)){
