@@ -78,6 +78,7 @@ function tocHref(){
  return url.pathname+url.search;
 }
 function showTOC(historyMode=false){
+ document.title='目次｜'+$('brand').textContent;
  if(historyMode)history.pushState(null,'',tocHref());
  ++requestCounter;
  $('query').value='';
@@ -112,6 +113,7 @@ async function show(id,historyMode=false){
  if(!historyMode&&isTOC()){showTOC();return}
 
  const item=lookup.get(id)||items[0];if(!item)return;
+ document.title=id&&lookup.has(id)?item.title+'｜'+$('brand').textContent:$('brand').textContent;
  $('toc-page').removeAttribute('aria-current');
  $('status').hidden=true;
  const request=++requestCounter;
