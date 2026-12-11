@@ -138,7 +138,7 @@ export async function build(destination=path.join(root,'dist')){
  }
 
  await mkdir(destination,{recursive:true});
- for(const name of ['index.html'])await cp(path.join(site,name),path.join(destination,name));
+ for(const name of ['index.html','google193bf885e331f89b.html'])await cp(path.join(site,name),path.join(destination,name));
  await rm(path.join(destination,'data','articles'),{recursive:true,force:true});
  for(const dir of ['assets','data'])await cp(path.join(site,dir),path.join(destination,dir),{
   recursive:true,
