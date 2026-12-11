@@ -1,3 +1,13 @@
+const homeTitle = document.title;
+function setCanonical(path) {
+  let link = document.querySelector('link[rel="canonical"]');
+  if (!link) {
+    link = document.createElement('link');
+    link.rel = 'canonical';
+    document.head.append(link);
+  }
+  link.href = new URL(path, document.baseURI).href;
+}
 const $=id=>document.getElementById(id);
 const node=(tag,text,cls)=>{const n=document.createElement(tag);if(text!==undefined)n.textContent=text;if(cls)n.className=cls;return n};
 const norm=s=>String(s??'').normalize('NFKC').toLocaleLowerCase('ja');
@@ -78,6 +88,7 @@ function tocHref(){
  return url.pathname+url.search;
 }
 function showTOC(historyMode=false){
+ setCanonical('contents.html');
  document.title='目次｜'+$('brand').textContent;
  if(historyMode)history.pushState(null,'',tocHref());
  ++requestCounter;
@@ -113,7 +124,9 @@ async function show(id,historyMode=false){
  if(!historyMode&&isTOC()){showTOC();return}
 
  const item=lookup.get(id)||items[0];if(!item)return;
- document.title=id&&lookup.has(id)?item.title+'｜'+$('brand').textContent:$('brand').textContent;
+ const explicit = (historyMode || selected()) && lookup.has(id);
+ setCanonical(explicit ? 'articles/' + encodeURIComponent(id) + '.html' : './');
+ document.title=explicit ? item.title+'｜'+$('brand').textContent : homeTitle;
  $('toc-page').removeAttribute('aria-current');
  $('status').hidden=true;
  const request=++requestCounter;

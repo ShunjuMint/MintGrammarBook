@@ -1,3 +1,4 @@
+import {articlePath, writeArticlePages} from './article-pages.mjs';
 import {readFile, readdir, mkdir, cp, rm, writeFile} from 'node:fs/promises';
 import path from 'node:path';
 import {fileURLToPath} from 'node:url';
@@ -147,7 +148,8 @@ export async function build(destination=path.join(root,'dist')){
  await writeFile(path.join(destination,'data','article-index.json'),JSON.stringify(chapters,null,2)+'\n');
  const base='https://shunjumint.github.io/MintGrammarBook/';
  const esc=value=>String(value).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
- const groups=chapters.map(c=>({title:c.title,rows:c.articles.map(a=>({url:'?id='+encodeURIComponent(a.id),text:a.title,note:''}))}));
+ await writeArticlePages(chapters, destination, base, esc);
+ const groups=chapters.map(c=>({title:c.title,rows:c.articles.map(a=>({url:articlePath(a.id),text:a.title,note:''}))}));
  const urls=['','contents.html',...groups.flatMap(g=>g.rows.map(r=>r.url))];
  const heading='文法記事索引';
  const title=heading+'｜人工言語Tumの文法書';

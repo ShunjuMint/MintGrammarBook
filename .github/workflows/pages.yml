@@ -15,6 +15,7 @@ jobs:
       artifact: ${{ steps.bundle.outputs.name }}
     steps:
       - uses: actions/checkout@v4
+      - run: npm ci --ignore-scripts
       - name: Build Markdown article index and public website
         run: node scripts/build.mjs
       - id: bundle
