@@ -89,8 +89,7 @@ function insertExamples(body,examples,source){
    const sentence=examples.get(id);
    if(!sentence)fail(source+': example ID not found: '+id);
    const text=escapeHTML(sentence.text);
-   const number='<span class="example-number">'+escapeHTML(id)+'</span>';
-   const example='<div class="example" data-example-id="'+id+'">'+number+'<p class="original language-script">'+text+'</p><p class="romanization">'+text+'</p><p>'+escapeHTML(sentence.translation)+'</p></div>';
+   const example='<div class="example" data-example-id="'+id+'"><p class="original language-script">'+text+'</p><p class="romanization">'+text+'</p><p>'+escapeHTML(sentence.translation)+'</p></div>';
    if(!paired)return example;
    const arrow=index===0?'':'<span class="qa-arrow">→</span>';
    return '<div class="qa-row">'+arrow+example+'</div>';
