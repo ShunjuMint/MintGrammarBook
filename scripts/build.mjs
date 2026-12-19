@@ -65,7 +65,7 @@ async function loadSentences(){
 }
 const escapeHTML=s=>s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;');
 function insertExamples(body,examples,source){
- // Only standalone {{example:ID}} directives are expanded; fenced code stays literal.
+ // Only standalone example and qa directives are expanded; fenced code stays literal.
  let fence=null;
  return body.split(/\r?\n/).map(line=>{
   const trimmed=line.trim();
@@ -77,14 +77,24 @@ function insertExamples(body,examples,source){
    return line;
   }
   if(fence)return line;
-  const match=line.match(/^\s*\{\{example:([A-Za-z0-9_-]+)\}\}\s*$/);
+  const match=trimmed.match(/^\{\{(example|qa):([A-Za-z0-9_-]+(?:\s*,\s*[A-Za-z0-9_-]+)*)\}\}$/);
   if(!match){
-   if(trimmed.includes('{{example:'))fail(source+': use {{example:ID}} on its own line');
+   if(/\{\{(?:example|qa):/.test(trimmed))fail(source+': use {{example:ID}} or {{qa:QUESTION,ANSWER}} on its own line');
    return line;
   }
-  const sentence=examples.get(match[1]);
-  if(!sentence)fail(source+': example ID not found: '+match[1]);
-  return '<div class="example" data-example-id="'+escapeHTML(sentence.id)+'"><p class="original language-script">'+escapeHTML(sentence.text)+'</p><p class="romanization">'+escapeHTML(sentence.text)+'</p><p>'+escapeHTML(sentence.translation)+'</p></div>';
+  const ids=match[2].split(/\s*,\s*/);
+  const paired=match[1]==='qa';
+  if(paired ? ids.length<2 : ids.length!==1)fail(source+': invalid example count in '+trimmed);
+  const rows=ids.map((id,index)=>{
+   const sentence=examples.get(id);
+   if(!sentence)fail(source+': example ID not found: '+id);
+   const text=escapeHTML(sentence.text);
+   const example='<div class="example" data-example-id="'+id+'"><p class="original language-script">'+text+'</p><p class="romanization">'+text+'</p><p>'+escapeHTML(sentence.translation)+'</p></div>';
+   if(!paired)return example;
+   const label=index===0?'質問':ids.length===2?'応答':'応答'+index;
+   return '<div class="qa-row"><strong>'+label+'</strong>'+example+'</div>';
+  });
+  return paired?'<div class="qa">'+rows.join('')+'</div>':rows[0];
  }).join('\n');
 }
 export async function build(destination=path.join(root,'dist')){

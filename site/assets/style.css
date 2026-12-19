@@ -171,3 +171,31 @@ header nav .site-switch:focus-visible {
 }
 
 .toc-page-link{font-weight:700;text-decoration:underline;text-underline-offset:3px}.toc-page-link:hover{color:var(--green)}.toc-page-link[aria-current=page]{color:var(--green)}
+
+.markdown-body .qa {
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  margin: 1.4rem 0;
+  background: var(--white);
+  overflow: hidden;
+}
+.qa-row {
+  display: grid;
+  grid-template-columns: 3.5rem minmax(0, 1fr);
+  gap: .75rem;
+  padding: 1rem;
+}
+.qa-row:first-child { background: var(--hover); }
+.qa-row + .qa-row { border-top: 1px solid var(--line); }
+.qa-row > strong {
+  color: var(--green);
+  font-size: .875rem;
+  margin-top: .35rem;
+}
+.markdown-body .qa-row p { margin: 0; line-height: 1.55; }
+.qa-row .romanization { color: var(--muted); }
+.markdown-body .qa-row p:last-child { margin-top: .45rem; }
+@media (max-width: 540px) {
+  .qa-row { grid-template-columns: minmax(0, 1fr); gap: .25rem; padding: .8rem; }
+  .qa-row > strong { margin: 0; }
+}
