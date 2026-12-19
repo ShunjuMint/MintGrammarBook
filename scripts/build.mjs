@@ -91,8 +91,8 @@ function insertExamples(body,examples,source){
    const text=escapeHTML(sentence.text);
    const example='<div class="example" data-example-id="'+id+'"><p class="original language-script">'+text+'</p><p class="romanization">'+text+'</p><p>'+escapeHTML(sentence.translation)+'</p></div>';
    if(!paired)return example;
-   const label=index===0?'質問':ids.length===2?'応答':'応答'+index;
-   return '<div class="qa-row"><strong>'+label+'</strong>'+example+'</div>';
+   const arrow=index===0?'':'<span class="qa-arrow">→</span>';
+   return '<div class="qa-row">'+arrow+example+'</div>';
   });
   return paired?'<div class="qa">'+rows.join('')+'</div>':rows[0];
  }).join('\n');
