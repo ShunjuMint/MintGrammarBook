@@ -165,6 +165,21 @@
     "translation": "あの村に行きます。"
   },
   {
+    "id": "034",
+    "text": "?meu vi cain?",
+    "translation": "調子はどうですか？"
+  },
+  {
+    "id": "035",
+    "text": "?hen vur meu vi mius?",
+    "translation": "どの家があなたの家ですか？"
+  },
+  {
+    "id": "036",
+    "text": "meu vi sar.",
+    "translation": "元気です。"
+  },
+  {
     "id": "sample-001",
     "text": "test-word example",
     "translation": "テスト用の例文"
