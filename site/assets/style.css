@@ -75,13 +75,15 @@ html:not([data-language-font]) .language-script {
   line-height: 1;
   text-align: center;
 }
-.example > .language-script {
+.markdown-body .example { margin-bottom: 1rem; }
+.markdown-body .example > p { margin: 0; line-height: 1.4; }
+.markdown-body .example > .language-script {
   font-size: 2rem;
-  margin-bottom: 4px;
+  line-height: 1.15;
 }
-.example > .romanization {
-  font-size: 1.25rem;
-  margin-bottom: 8px;
+.markdown-body .example > .romanization {
+  font-size: 1.125rem;
+  line-height: 1.25;
 }
 
 /* 辞書・文法書の相互リンクで共通の表示 */
@@ -175,11 +177,11 @@ header nav .site-switch:focus-visible {
 .markdown-body .qa {
   border: 1px solid var(--line);
   border-radius: 10px;
-  margin: 1.4rem 0;
+  margin: 1rem 0;
   background: var(--white);
   overflow: hidden;
 }
-.qa-row { padding: .8rem 1rem; }
+.qa-row { padding: .45rem 1rem; }
 .qa-row:first-child { background: var(--hover); }
 .qa-row + .qa-row {
   display: grid;
@@ -190,9 +192,8 @@ header nav .site-switch:focus-visible {
 .qa-arrow {
   color: var(--green);
   font-size: 1.3rem;
-  line-height: 3.1rem;
+  line-height: 2.3rem;
   font-weight: 700;
 }
-.markdown-body .qa-row p { margin: 0; line-height: 1.55; }
+.markdown-body .qa-row .example { margin: 0; }
 .qa-row .romanization { color: var(--muted); }
-.markdown-body .qa-row p:last-child { margin-top: .45rem; }
