@@ -13,6 +13,6 @@ Tumにおいて動詞を中心としてある動作や状態を一つの事柄�
 ## mai節
 機能詞{{text:mai}}は文の前に置かれることでその文を名詞節化することができる。{{text:mai}}を用いる節のことをmai節と呼ぶ。
 
-{{example:018}}
+{{example:026}}
 
 この文のmai節{{text:mai meu de noinit for shai nee hufer}}は「あなたが昨日湖で泳いだこと」を意味する名詞節である。

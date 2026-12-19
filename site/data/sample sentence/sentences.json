@@ -1,167 +1,167 @@
 [
   {
-    "id": "sample-001",
-    "text": "test-word example",
-    "translation": "テスト用の例文"
-  },
-  {
     "id": "001",
     "text": "tum soife vaa.",
     "translation": "私はTumを話す。"
   },
-    {
-    "id": "001-ex",
+  {
+    "id": "002",
     "text": "tum ra soife vaa.",
     "translation": "私はTumを話す。"
   },
   {
-    "id": "002",
+    "id": "003",
     "text": "erisa vi vaa.",
     "translation": "私はエリサです。"
   },
   {
-    "id": "003",
+    "id": "004",
     "text": "jaat naape vaa ca sa.",
     "translation": "私は果実を彼（彼女）に与える。"
   },
   {
-    "id": "004",
+    "id": "005",
     "text": "vaa noinit for shai.",
     "translation": "私は湖で泳いだ。"
   },
   {
-    "id": "004-ex",
+    "id": "006",
     "text": "vaa de noinit for shai.",
     "translation": "私は湖で泳いだ。"
   },
   {
-    "id": "005",
+    "id": "007",
     "text": "pris-tras",
     "translation": "32"
   },
   {
-    "id": "006",
+    "id": "008",
     "text": "taum ut tvas-tras",
     "translation": "536"
   },
   {
-    "id": "007",
+    "id": "009",
     "text": "mtuup use ton vaa.",
     "translation": "私は肉が好きでない。"
   },
   {
-    "id": "008",
+    "id": "010",
     "text": "?vi stuus tap?",
     "translation": "これは砂糖ですか？"
   },
   {
-    "id": "008-ex",
+    "id": "011",
     "text": "tap vi nar.",
     "translation": "はい、そうです。"
   },
   {
-    "id": "008-ex2",
+    "id": "012",
     "text": "tap vi ton, cvaur vi tap.",
     "translation": "いいえ、これは塩です。"
   },
   {
-    "id": "009",
+    "id": "013",
     "text": "?de noinit meu for shai nee hufer?",
     "translation": "あなたは昨日湖で泳ぎましたか？"
   },
   {
-    "id": "009-ex",
+    "id": "014",
     "text": "vaa noinit nar.",
     "translation": "はい、そうです。"
   },
   {
-    "id": "010",
+    "id": "015",
     "text": "vaa sci cir hen.",
     "translation": "私は家に帰る。"
   },
   {
-    "id": "011",
+    "id": "016",
     "text": "?paat vi tap?",
     "translation": "これは何ですか？"
   },
   {
-    "id": "012",
-    "text": "?meu sci cir paat?",
-    "translation": "あなたはどこに行きますか？"
-  },
-  {
-    "id": "012-ex2",
-    "text": "?meu sci cir heuta mius?",
-    "translation": "あなたはどの村に行きますか？"
-  },
-  {
-    "id": "011-ex",
+    "id": "017",
     "text": "smar vi tap.",
     "translation": "これは卵です。"
   },
   {
-    "id": "012-ex",
+    "id": "018",
+    "text": "?meu sci cir paat?",
+    "translation": "あなたはどこに行きますか？"
+  },
+  {
+    "id": "019",
     "text": "vaa sci cir heuta.",
     "translation": "村に行きます。"
   },
-   {
-    "id": "013",
+  {
+    "id": "020",
+    "text": "?meu sci cir heuta mius?",
+    "translation": "あなたはどの村に行きますか？"
+  },
+  {
+    "id": "021",
     "text": "vaa noini for shai.",
     "translation": "私は湖で泳ぐ。"
   },
-    {
-    "id": "014",
+  {
+    "id": "022",
     "text": "vaa noinic for shai.",
     "translation": "私は湖で泳ぐつもりだ。"
   },
   {
-    "id": "015",
+    "id": "023",
     "text": "puif noinir haife vaa for shai.",
     "translation": "湖の中に泳ぐ魚が見える。"
   },
   {
-    "id": "016",
+    "id": "024",
     "text": "spetiif use vaa.",
     "translation": "走ることが好きです。"
   },
   {
-    "id": "017",
+    "id": "025",
     "text": "tan-mtup vi humam tap-mtup. ",
     "translation": "この山はあの山より高い。"
   },
   {
-    "id": "018",
+    "id": "026",
     "text": "mai meu de noinit for shai nee hufer jufe vaa.",
     "translation": "私はあなたが昨日湖で泳いでいたのを知っている。"
   },
   {
-    "id": "019",
+    "id": "027",
     "text": "?hen vur meu vi hen mius?",
     "translation": "どの家があなたの家ですか？"
   },
   {
-    "id": "019-ex",
+    "id": "028",
     "text": "tan vi hen vur vaa.",
     "translation": "あれが私の家です。"
   },
-    {
-    "id": "020",
+  {
+    "id": "029",
     "text": "?tum mius soife meu?",
     "translation": "何語を話しますか？"
   },
-    {
-    "id": "020-ex",
+  {
+    "id": "030",
     "text": "tum soife vaa.",
     "translation": "Tumを話します。"
   },
-    {
-    "id": "021",
+  {
+    "id": "031",
     "text": "?neec ec auc mius use meu?",
     "translation": "犬と猫どちらが好きですか？"
   },
-    {
-    "id": "021-ex",
+  {
+    "id": "032",
     "text": "neec use vaa.",
     "translation": "猫が好きです。"
+  },
+  {
+    "id": "sample-001",
+    "text": "test-word example",
+    "translation": "テスト用の例文"
   }
 ]
