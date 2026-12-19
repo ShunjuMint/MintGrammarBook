@@ -90,6 +90,11 @@
     "translation": "あなたはどこに行きますか？"
   },
   {
+    "id": "012-ex2",
+    "text": "?meu sci cir heuta mius?",
+    "translation": "あなたはどの村に行きますか？"
+  },
+  {
     "id": "011-ex",
     "text": "smar vi tap.",
     "translation": "これは卵です。"
@@ -128,5 +133,35 @@
     "id": "018",
     "text": "mai meu de noinit for shai nee hufer jufe vaa.",
     "translation": "私はあなたが昨日湖で泳いでいたのを知っている。"
+  },
+  {
+    "id": "019",
+    "text": "?hen vur meu vi hen mius?",
+    "translation": "どの家があなたの家ですか？"
+  },
+  {
+    "id": "019-ex",
+    "text": "tan vi hen vur vaa.",
+    "translation": "あれが私の家です。"
+  },
+    {
+    "id": "020",
+    "text": "?tum mius soife meu?",
+    "translation": "何語を話しますか？"
+  },
+    {
+    "id": "020-ex",
+    "text": "tum soife vaa.",
+    "translation": "Tumを話します。"
+  },
+    {
+    "id": "021",
+    "text": "?neec ec auc mius use meu?",
+    "translation": "犬と猫どちらが好きですか？"
+  },
+    {
+    "id": "021-ex",
+    "text": "neec use vaa.",
+    "translation": "猫が好きです。"
   }
 ]
