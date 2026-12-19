@@ -160,6 +160,11 @@
     "translation": "猫が好きです。"
   },
   {
+    "id": "033",
+    "text": "vaa sci cir tan-heuta.",
+    "translation": "あの村に行きます。"
+  },
+  {
     "id": "sample-001",
     "text": "test-word example",
     "translation": "テスト用の例文"
