@@ -1,0 +1,41 @@
+html.dark {
+  color-scheme: dark;
+  --code-bg: var(--hover);
+  --white: #0b1715;
+  --paper: #06100e;
+  --soft: #132c26;
+  --ink: #e4fff5;
+  --muted: #a3c4b9;
+  --green: #90edc8;
+  --line: #305449;
+  --hover: #214237;
+  --border-accent: #477864;
+  color: var(--ink);
+  background: var(--paper);
+}
+.dark .markdown-body h1 {
+  background: var(--soft);
+  border-inline-start: 4px solid var(--green);
+}
+.dark .markdown-body h1,
+.dark .markdown-body h1 .romanization { color: var(--green); }
+.dark .skip { color: var(--paper); }
+.dark dialog::backdrop { background: #000a; }
+.dark dialog { box-shadow: 0 0 65px #43ffbc1a; }
+.dark .catalog { color: var(--ink); }
+.dark .catalog a { color: var(--green); }
+.brand-group { display: flex; align-items: center; gap: .4rem; }
+#night-entry {
+  touch-action: manipulation;
+  user-select: none;
+  -webkit-touch-callout: none;
+  color: var(--green, #365847);
+  font-size: 1.15rem;
+  width: 34px;
+  height: 36px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+}
+#night-entry:hover, #night-entry:active { text-shadow: 0 0 9px var(--green, #629460); }

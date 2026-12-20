@@ -164,7 +164,7 @@ export async function build(destination=path.join(root,'dist')){
  const heading='文法記事索引';
  const title=heading+'｜人工言語Tumの文法書';
  const listing=groups.map(g=>'<section><h2>'+esc(g.title)+'</h2><ul>'+g.rows.map(r=>'<li><a href="./'+esc(r.url)+'">'+esc(r.text)+'</a>'+(r.note?'：'+esc(r.note):'')+'</li>').join('')+'</ul></section>').join('');
- const catalog='<!doctype html><html lang="ja"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>'+title+'</title><style>body{font:1rem/1.7 system-ui,sans-serif;color:#243119;max-width:64rem;margin:2rem auto;padding:0 1rem}a{color:#365d3a}li{margin:.25rem 0}</style><main><a href="./">Tum文法書に戻る</a><h1>'+heading+'</h1>'+listing+'</main></html>';
+ const catalog='<!doctype html><html lang="ja"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>'+title+'</title><script src="assets/theme.js"></script><link rel="stylesheet" href="assets/theme.css"><style>body{font:1rem/1.7 system-ui,sans-serif;color:#243119;max-width:64rem;margin:2rem auto;padding:0 1rem}a{color:#365d3a}li{margin:.25rem 0}</style><body class="catalog"><main><button type="button" id="night-entry" aria-label="長押しでダークモード切り替え">✦</button><a href="./">Tum文法書に戻る</a><h1>'+heading+'</h1>'+listing+'</main></body></html>';
  const target=name=>path.join(destination,name);
  await writeFile(target('contents.html'),catalog);
  await writeFile(target('sitemap.xml'),'<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'+urls.map(u=>'<url><loc>'+esc(new URL(u,base).href)+'</loc></url>').join('')+'</urlset>');

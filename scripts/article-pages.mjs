@@ -45,9 +45,9 @@ export async function writeArticlePages(chapters, destination, base, esc) {
       const title = esc(article.title) + '｜人工言語Tum文法書';
       const html = `<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>${title}</title><meta name="description" content="${esc(chapter.title + '「' + article.title + '」。')}${summary.replaceAll('"','&quot;').slice(0,160)}">
-<link rel="canonical" href="${url}"><link rel="icon" href="../assets/icon.svg"><link rel="stylesheet" href="../assets/style.css">
+<link rel="canonical" href="${url}"><link rel="icon" href="../assets/icon.svg"><link rel="stylesheet" href="../assets/style.css?v=dark1"><script src="../assets/theme.js"></script><link rel="stylesheet" href="../assets/theme.css">
 <style>html:not([data-language-font]) .reader .language-script{visibility:visible}main.reader{display:block;max-width:56rem;margin:auto;padding:1.25rem}.reader nav{margin-bottom:1.5rem}.reader footer{margin-top:2rem}</style></head>
-<body><main class="reader"><nav><a href="../">Tum文法書</a> ／ <a href="../contents.html">文法記事索引</a></nav>
+<body><main class="reader"><nav><button type="button" id="night-entry" aria-label="長押しでダークモード切り替え">✦</button><a href="../">Tum文法書</a> ／ <a href="../contents.html">文法記事索引</a></nav>
 <p>${esc(chapter.title)} ／ ${esc(article.title)}</p><article class="markdown-body">${body}</article>
 <footer><a href="../?id=${encodeURIComponent(article.id)}">文法書の検索画面で開く</a></footer></main></body></html>`;
       await writeFile(path.join(destination, 'articles', article.id + '.html'), html);
