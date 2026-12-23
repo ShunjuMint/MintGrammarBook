@@ -13,12 +13,6 @@ html.dark {
   color: var(--ink);
   background: var(--paper);
 }
-.dark .markdown-body h1 {
-  background: var(--soft);
-  border-inline-start: 4px solid var(--green);
-}
-.dark .markdown-body h1,
-.dark .markdown-body h1 .romanization { color: var(--green); }
 .dark .skip { color: var(--paper); }
 .dark dialog::backdrop { background: #000a; }
 .dark dialog { box-shadow: 0 0 65px #43ffbc1a; }
