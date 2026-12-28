@@ -29,10 +29,9 @@
   document.addEventListener('DOMContentLoaded', () => {
     const star = document.getElementById('night-entry');
     if (!star) return;
-    star.addEventListener('click', event => {
-      if (!event.shiftKey || event.detail === 0) return;
-      event.stopImmediatePropagation();
-      toggle();
-    }, true);
+    const sync = () => star.setAttribute('aria-pressed', String(root.classList.contains('dark')));
+    sync();
+    new MutationObserver(sync).observe(root,{attributes:true,attributeFilter:['class']});
+    star.addEventListener('click', toggle);
   });
 })();
