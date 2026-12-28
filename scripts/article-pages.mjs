@@ -45,7 +45,7 @@ export async function writeArticlePages(chapters, destination, base, esc) {
       const title = esc(article.title) + '｜人工言語Tum文法書';
       const html = `<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>${title}</title><meta name="description" content="${esc(chapter.title + '「' + article.title + '」。')}${summary.replaceAll('"','&quot;').slice(0,160)}">
-<link rel="canonical" href="${url}"><link rel="icon" href="../assets/icon.svg"><link rel="stylesheet" href="../assets/style.css?v=ui3"><script src="../assets/theme.js?v=ui3"></script><link rel="stylesheet" href="../assets/theme.css?v=dic1">
+<link rel="canonical" href="${url}"><link rel="icon" href="../assets/icon.svg"><link rel="stylesheet" href="../assets/style.css?v=tabs1"><script src="../assets/theme.js?v=ui3"></script><link rel="stylesheet" href="../assets/theme.css?v=dic1">
 </head>
 <body><main class="reader"><nav><button type="button" id="night-entry" aria-label="ダークモード" title="明暗切替">✦</button><a href="../">Tum文法書</a><a href="../contents.html">文法記事索引</a></nav>
 <p class="eyebrow">${esc(chapter.title)}</p><article class="markdown-body">${body}</article>

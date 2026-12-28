@@ -151,9 +151,47 @@ dialog form { display:flex; justify-content:flex-end; }
 }
 /* Markdown article typography */
 .markdown-body{overflow-wrap:anywhere;line-height:1.9}
-.markdown-body h1{font-size:1.85rem;line-height:1.4;margin:0 0 16px;padding-bottom:10px;border-bottom:1px solid var(--line);font-weight:600}
-.markdown-body h2{font-size:1.3rem;line-height:1.5;border-bottom:1px solid var(--line);padding-bottom:6px;margin:28px 0 12px;font-weight:600}
-.markdown-body h3{font-size:1.1rem;margin:25px 0 10px}
+.markdown-body :is(h1,h2,h3) {
+  line-height:1.55;
+  font-weight:600;
+  text-wrap:pretty;
+  line-break:strict;
+  scroll-margin-block-start:1rem;
+  break-after:avoid;
+}
+.markdown-body h1 {
+  margin:0 0 14px;
+  padding:.32em .6em .32em 12px;
+  border-left:6px solid #9ec1a6;
+  font-size:1.65rem;
+  background:var(--green);
+  color:var(--paper);
+}
+.dark .markdown-body h1 { background:#214b40; border-left-color:#abf1d2; color:var(--ink); }
+.markdown-body h1:not(:first-child) { margin-top:32px; }
+.markdown-body h1 :is(a,.romanization) { color:inherit; }
+.markdown-body h1 code { background:transparent; }
+.markdown-body h2 {
+  margin:32px 0 12px;
+  padding:.32em .65em;
+  font-size:1.3rem;
+  background:var(--soft);
+  border-inline-start:4px solid var(--green);
+}
+.markdown-body h3 {
+  margin:24px 0 8px;
+  padding:.28em .8em .28em 14px;
+  font-size:1.125rem;
+  color:var(--ink);
+  border-left:3px solid #86a28b;
+  background:color-mix(in srgb,var(--soft) 55%,var(--paper));
+}
+.dark .markdown-body h3 { border-left-color:#578b76; }
+.markdown-body h2 + h3 { margin-top:14px; }
+.markdown-body h3:has(ruby) { padding-block:.34em; }
+.markdown-body :is(h1,h2,h3) .language-text { display:inline; margin-inline:.12em; }
+.markdown-body :is(h1,h2,h3) .language-text > .romanization { display:none; }
+.markdown-body :is(h1,h2,h3) .language-script { font-size:1.4em; font-weight:400; }
 .markdown-body h4{font-size:1rem;margin:22px 0 8px}
 .markdown-body p{margin:0 0 17px;white-space:normal;line-height:1.95}
 .markdown-body ul,.markdown-body ol{padding-left:1.7rem;margin:0 0 20px}
@@ -171,7 +209,11 @@ dialog form { display:flex; justify-content:flex-end; }
 .markdown-body th{background:var(--hover)}
 .markdown-body img{max-width:100%;height:auto}
 .markdown-body hr{border:0;border-top:1px solid var(--line);margin:26px 0}
-@media(max-width:700px){.markdown-body h1{font-size:1.5rem}.markdown-body h2{font-size:1.16rem}}
+@media(max-width:700px){
+  .markdown-body h1 { font-size:1.4rem; }
+  .markdown-body h2 { font-size:1.2rem; }
+  .markdown-body h3 { font-size:1.1rem; text-wrap:balance; }
+}
 
 /* Keep the same font and OpenType ligatures as MintDic. */
 @font-face {
@@ -234,10 +276,6 @@ html:not([data-language-font]) .reader .language-script { visibility:visible; }
   line-height: 1.25;
 }
 
-.markdown-body h1 .romanization { color:var(--green); }
-.markdown-body h1:not(:first-child) { margin-top:32px; }
-.markdown-body :is(h1,h2,h3):has(ruby) { padding-block-start: 1.1em; }
-
 .markdown-body :is(h1,h2,h3,h4,h5,h6) .language-text {
   position: relative;
   top: 0.12em;
@@ -275,4 +313,4 @@ html:not([data-language-font]) .reader .language-script { visibility:visible; }
 
 .chapter-articles{border-left:1px solid transparent}
 #toc a[aria-current="page"]{border-left-color:transparent}
-@media (min-width:701px){#article>.eyebrow{display:none}.markdown-body h1{margin-top:0;min-height:36px;display:flex;align-items:center}}
+@media (min-width:701px){#article>.eyebrow{display:none}}
