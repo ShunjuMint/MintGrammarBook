@@ -180,6 +180,11 @@
     "translation": "元気です。"
   },
   {
+    "id": "037",
+    "text": "fei cron vur vaa vi humar.",
+    "translation": "私の兄（姉）の背は高い。"
+  },
+  {
     "id": "sample-001",
     "text": "test-word example",
     "translation": "テスト用の例文"
