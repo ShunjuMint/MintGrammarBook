@@ -185,6 +185,46 @@
     "translation": "私の兄（姉）の背は高い。"
   },
   {
+    "id": "038",
+    "text": "?neec vais haifet meu?",
+    "translation": "何匹の猫を見ましたか？"
+  },
+  {
+    "id": "039",
+    "text": "neec tvas haifet vaa.",
+    "translation": "三匹の猫を見ました。"
+  },
+  {
+    "id": "040",
+    "text": "?tac scuurit vais nee hufer?",
+    "translation": "昨日どれぐらい雨が降りましたか？"
+  },
+  {
+    "id": "041",
+    "text": "tac scuurit jatar.",
+    "translation": "激しく降りました。"
+  },
+  {
+    "id": "042",
+    "text": "?stuus vais atufe meu?",
+    "translation": "砂糖はどれぐらい必要ですか？"
+  },
+  {
+    "id": "043",
+    "text": "tac vi duucar.",
+    "translation": "沢山。"
+  },
+  {
+    "id": "044",
+    "text": "?jaip speti shar vais?",
+    "translation": "馬はどのくらい速く走りますか？"
+  },
+  {
+    "id": "045",
+    "text": "scut speti sham jaip",
+    "translation": "馬は人間より速く走ります。"
+  },
+  {
     "id": "sample-001",
     "text": "test-word example",
     "translation": "テスト用の例文"
