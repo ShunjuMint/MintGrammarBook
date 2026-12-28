@@ -161,10 +161,6 @@ function renderTOC(){
   group.open=true;
   const heading=node('summary',undefined,'chapter');
   heading.append(node('span',chapter.title));
-  const state=node('span',undefined,'chapter-state');
-  state.setAttribute('aria-hidden','true');
-  state.append(node('span','表示中','when-open'),node('span','折りたたみ中','when-closed'));
-  heading.append(state);
   const list=node('div',undefined,'chapter-articles');
   for(const item of chapter.articles){
    const a=itemLink(item);
@@ -175,9 +171,27 @@ function renderTOC(){
   $('toc').append(group);
  }
 }
-$('query').addEventListener('input',search);$('clear').onclick=()=>show(selected()||items[0]?.id);
+function setTocOpen(open){
+ $('toc-toggle').setAttribute('aria-expanded',String(open));
+ $('toc').classList.toggle('expanded',open);
+}
+$('toc-toggle').onclick=()=>setTocOpen(!$('toc').classList.contains('expanded'));
+$('query').addEventListener('input',()=>{
+ setTocOpen(false);
+ search();
+});
+$('clear').onclick=()=>show(selected()||items[0]?.id);
 $('about').onclick=()=>$('about-dialog').showModal();$('close').onclick=()=>$('about-dialog').close();
-document.addEventListener('click',e=>{const a=e.target.closest('a[data-id],a[data-view]');if(!a||e.defaultPrevented||e.button!==0||e.ctrlKey||e.metaKey||e.shiftKey||e.altKey)return;e.preventDefault();if(a.dataset.view==='toc')showTOC(true);else show(a.dataset.id,true)});
+document.addEventListener('click',e=>{
+ const a=e.target.closest('a[data-id],a[data-view]');
+ if(!a||e.defaultPrevented||e.button!==0||e.ctrlKey||e.metaKey||e.shiftKey||e.altKey)return;
+ e.preventDefault();
+ setTocOpen(false);
+ if(a.dataset.view==='toc')showTOC(true);
+ else show(a.dataset.id,true);
+ $('article').focus({preventScroll:true});
+ window.scrollTo(0,0);
+});
 window.addEventListener('popstate',()=>show(selected()));
 window.addEventListener('keydown',e=>{if(e.key==='/'&&!['INPUT','TEXTAREA','SELECT'].includes(document.activeElement.tagName)&&!$('about-dialog').open){e.preventDefault();$('query').focus()}});
 try{
